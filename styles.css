@@ -1,0 +1,393 @@
+/* --- 1. VARIABLES Y RESET --- */
+:root {
+    --bg-color: #0a0f0d;   /* Verde profundo casi negro */
+    --card-bg: #1a201d;    /* Fondo base de tarjetas */
+    --primary-neon: #39ff14;
+    --text-main: #ffffff;
+    --text-secondary: #a0a0a0;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* --- 2. BODY CON FONDO INMERSIVO (EFECTO AURORA) --- */
+body { 
+    font-family: 'Open Sans', sans-serif; 
+    color: var(--text-main); 
+    line-height: 1.6;
+    position: relative;
+    min-height: 100vh;
+    background-color: var(--bg-color);
+}
+
+/* Capa de luces de fondo */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1;
+    background-blend-mode: screen, overlay, normal;
+    background: 
+        /* Luz cenital verde neón */
+        radial-gradient(circle at 50% -20%, rgba(57, 255, 20, 0.5) 0%, rgba(20, 251, 255, 0.2) 40%, transparent 70%),
+        /* Manchas ambientales azules/cian */
+        radial-gradient(ellipse at 90% 50%, rgba(0, 150, 255, 0.15) 0%, transparent 60%),
+        radial-gradient(ellipse at 10% 60%, rgba(20, 220, 200, 0.1) 0%, transparent 50%),
+        /* Sombra base */
+        linear-gradient(0deg, rgba(0,0,0,0.8) 0%, rgba(10, 20, 15, 0.2) 50%, transparent 100%);
+    filter: blur(30px);
+    transform: scale(1.1);
+}
+
+/* Efecto Glassmorphism (Vidrio) en las cajas */
+.product-card, .features__grid, .about__img-wrapper, .featured-product, .location-card, .search-input {
+    background: rgba(26, 32, 29, 0.85); 
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(57, 255, 20, 0.15);
+}
+
+/* Tipografías */
+h1, h2, h3 { font-family: 'Montserrat', sans-serif; font-weight: 700; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+.container { width: 90%; max-width: 1200px; margin: 0 auto; }
+.section-padding { padding: var(--spacing-lg) 0; }
+.text-neon { color: var(--primary-neon); text-shadow: 0 0 10px rgba(57, 255, 20, 0.4); }
+
+/* --- 3. BOTONES --- */
+.btn { display: inline-block; padding: 0.6rem 1.2rem; border-radius: 50px; font-weight: 600; transition: all 0.3s; cursor: pointer; text-align: center;}
+.btn--primary { background: var(--primary-neon); color: #000; box-shadow: 0 0 15px rgba(57, 255, 20, 0.2); }
+.btn--primary:hover { transform: translateY(-2px); box-shadow: 0 0 25px rgba(57, 255, 20, 0.5); }
+.btn--outline { border: 1px solid var(--primary-neon); color: var(--primary-neon); font-size: 0.9rem;} 
+.btn--outline:hover { background: var(--primary-neon); color: #000; }
+.btn--full { display: block; width: 100%; margin-top: 1rem; }
+
+/* --- 4. HEADER & NAV (DISTRIBUCIÓN CORREGIDA) --- */
+.header { padding-top: 1rem; margin-bottom: 1rem; }
+
+.nav { 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    flex-wrap: wrap; 
+    padding-bottom: 1rem; 
+}
+
+/* A) LOGO (Pez + Texto) */
+.nav__logo-link {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.nav__logo-icon {
+    font-size: 1.8rem;
+    color: var(--primary-neon);
+    filter: drop-shadow(0 0 5px rgba(57, 255, 20, 0.6));
+    transition: transform 0.3s ease;
+}
+.nav__logo-text {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+/* Efecto Hover Logo */
+.nav__logo-link:hover .nav__logo-icon { transform: translateX(3px) scale(1.1); }
+.nav__logo-link:hover .nav__logo-text { color: var(--primary-neon); }
+
+
+/* B) REDES SOCIALES (Mobile: Orden 2, derecha del logo) */
+.nav__socials { 
+    display: flex; gap: 20px; align-items: center; order: 2; 
+}
+.nav__socials a { 
+    font-size: 1.2rem; 
+    color: var(--text-main); 
+    transition: color 0.3s, transform 0.3s; 
+}
+.nav__socials a:hover { 
+    color: var(--primary-neon); transform: scale(1.1); text-shadow: 0 0 8px var(--primary-neon); 
+}
+
+
+/* C) ENLACES TEXTO (Mobile: Orden 3, abajo) */
+.nav__list { 
+    display: flex; gap: 1rem; order: 3; width: 100%; justify-content: center; margin-top: 1rem; 
+}
+.nav__link:hover { color: var(--primary-neon); }
+
+
+/* --- 5. HERO SECTION --- */
+.hero { display: flex; flex-direction: column; gap: 4rem; padding: 4rem 0; text-align: center; }
+.hero__img { width: 100%; border-radius: 20px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+.hero__title { font-size: 2.5rem; margin-bottom: 1.5rem; line-height: 1.2; }
+.hero__desc { font-size: 1.1rem; margin-bottom: 2rem; color: #ccc; }
+.hero__tag { color: var(--primary-neon); font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1rem; display: block; }
+
+/* --- 6. FEATURES --- */
+.features { padding: 2rem 0; }
+.features__grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; padding: 2rem; border-radius: 20px; }
+.feature-item { display: flex; align-items: center; gap: 1.5rem; text-align: left; }
+.feature-icon-box { background: rgba(57, 255, 20, 0.1); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.feature-icon { font-size: 1.5rem; color: var(--primary-neon); }
+.feature-text h3 { font-size: 1.1rem; margin-bottom: 0.2rem; }
+.feature-text p { font-size: 0.9rem; color: var(--text-secondary); margin: 0; line-height: 1.3; }
+
+/* --- 7. ABOUT --- */
+.about__grid { display: grid; grid-template-columns: 1fr; gap: 3rem; align-items: center; }
+.about__text { margin-bottom: 1.5rem; color: var(--text-secondary); }
+.about__images { display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(12, 1fr); height: 300px; position: relative; margin-top: 2rem; }
+.about__img-wrapper { position: relative; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+.about__img { width: 100%; height: 100%; object-fit: cover; }
+.img-1 { grid-column: 1 / span 9; grid-row: 1 / span 10; z-index: 1; }
+.img-2 { grid-column: 7 / span 6; grid-row: 6 / span 7; z-index: 2; border-color: var(--primary-neon); box-shadow: 5px 5px 25px rgba(0,0,0,0.5); border: 2px solid var(--primary-neon); }
+
+/* --- 8. FEATURED PRODUCT --- */
+.featured-product { background: linear-gradient(135deg, rgba(26, 32, 29, 0.9) 0%, rgba(10, 15, 13, 0.95) 100%); margin: var(--spacing-lg) 0; }
+.featured-wrapper { display: flex; flex-direction: column-reverse; gap: 2rem; align-items: center; }
+.featured__img-box { position: relative; width: 100%; max-width: 400px; }
+.featured__img-box::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 250px; height: 250px; background: var(--primary-neon); opacity: 0.15; border-radius: 50%; filter: blur(40px); z-index: 0; }
+.featured__img { width: 100%; position: relative; z-index: 1; animation: float 6s ease-in-out infinite; }
+@keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-15px); } 100% { transform: translateY(0px); } }
+.featured__info { text-align: center; }
+.badge-new { background: var(--primary-neon); color: #000; font-weight: 700; padding: 5px 12px; border-radius: 4px; text-transform: uppercase; font-size: 0.8rem; display: inline-block; margin-bottom: 1rem; }
+.featured__title { font-size: 2.5rem; line-height: 1.1; margin-bottom: 1rem; }
+.featured__desc { color: var(--text-secondary); margin-bottom: 1.5rem; }
+.featured__price-box { margin-bottom: 1.5rem; font-size: 1.2rem; }
+.old-price { text-decoration: line-through; color: #666; margin-right: 10px; font-size: 1rem; }
+.new-price { color: #fff; font-weight: 700; font-size: 1.5rem; }
+
+/* --- 9. CATALOG --- */
+.section-title { font-size: 2rem; text-align: center; margin-bottom: 0.5rem; }
+.section-subtitle { text-align: center; color: var(--text-secondary); margin-bottom: 3rem; }
+.search-container { margin: 0 auto 3rem auto; max-width: 500px; position: relative; display: flex; align-items: center; }
+.search-icon { position: absolute; left: 15px; color: var(--text-secondary); }
+.search-input { width: 100%; padding: 15px 15px 15px 45px; border-radius: 50px; color: #fff; font-size: 1rem; outline: none; transition: all 0.3s ease; }
+.search-input:focus { border-color: var(--primary-neon); box-shadow: 0 0 15px rgba(57, 255, 20, 0.1); }
+
+.products__grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+.product-card { border-radius: 15px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.3s; }
+.product-card:hover { transform: translateY(-5px); border-color: #333; }
+.product-card__image-wrapper { height: 200px; overflow: hidden; }
+.product-card__img { width: 100%; height: 100%; object-fit: cover; }
+.product-card__info { padding: 1.5rem; flex-grow: 1; display: flex; flex-direction: column; }
+.product-card__title { margin-bottom: 0.5rem; font-size: 1.2rem; }
+.product-card__desc { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem; flex-grow: 1;}
+.product-card__footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #333; padding-top: 1rem; }
+.product-card__price { font-weight: 700; color: var(--primary-neon); font-size: 1.1rem; }
+
+/* --- ESTILOS FICHA TÉCNICA (DATA LAB STYLE) --- */
+
+/* Badge de Dificultad */
+.difficulty-badge {
+    position: absolute;
+    top: 10px; right: 10px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #000; /* Texto negro para mejor contraste en colores neon */
+    z-index: 2;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+.difficulty-badge.easy { background: #39ff14; }
+.difficulty-badge.medium { background: #ffc107; }
+.difficulty-badge.hard { background: #ff4d4d; color: white; } /* Rojo con texto blanco */
+
+/* Contenedor Rejilla */
+.product-specs {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 columnas */
+    gap: 10px 15px; /* Gap vertical y horizontal */
+    background: rgba(0, 0, 0, 0.2);
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Item individual (Caja de dato) */
+.spec-item {
+    display: flex;
+    flex-direction: column; /* Uno arriba del otro */
+    align-items: flex-start;
+}
+
+/* La etiqueta pequeña (ej. "Luz") */
+.spec-label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 2px;
+    letter-spacing: 0.5px;
+}
+
+/* El valor (ej. "Alta") */
+.spec-value {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+/* Zona ocupa todo el ancho */
+.spec-item.full-width {
+    grid-column: span 2;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 8px;
+    margin-top: 2px;
+    flex-direction: row; /* En la zona, ponemos etiqueta y valor lado a lado */
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+/* Ajuste para la zona en modo fila */
+.spec-item.full-width .spec-value {
+    font-size: 0.8rem;
+}
+
+
+
+/* --- SECCIÓN VIDEO CINEMÁTICO --- */
+.cinematic-video {
+    position: relative;
+    width: 100%;
+    height: 400px; /* Altura fija para que se vea como una ventana panorámica */
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem; /* Espacio antes de los Features */
+}
+
+/* El Video de Fondo */
+.bg-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Clave: hace que el video llene todo el espacio sin deformarse */
+    z-index: 0;
+}
+
+/* Capa Oscura (Overlay) para que se lea el texto */
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Oscurece el video un 50% */
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Texto sobre el video */
+.video-content {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.video-title {
+    font-size: 2.5rem;
+    color: #fff;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 0 20px rgba(57, 255, 20, 0.3); /* Sutil brillo verde */
+}
+
+.video-subtitle {
+    font-size: 1.2rem;
+    color: #ddd;
+    font-weight: 300;
+    font-family: 'Open Sans', sans-serif;
+}
+
+
+
+
+
+.coming-soon-card { border: 2px dashed #444; background: transparent !important; backdrop-filter: none !important; justify-content: center; align-items: center; min-height: 350px; text-align: center; }
+.coming-soon-content { padding: 2rem; }
+.coming-soon-icon { font-size: 3rem; color: #444; margin-bottom: 1rem; }
+.coming-soon-badge { background: #333; color: #fff; padding: 5px 10px; border-radius: 4px; font-size: 0.8rem; margin-top: 1rem; display: inline-block;}
+
+/* --- 10. LOCATIONS --- */
+.locations__grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+.location-card { border-radius: 20px; overflow: hidden; }
+.location-card__map { height: 200px; background: #222; }
+.location-card__info { padding: 2rem; }
+.location-card__info h3 { font-size: 1.4rem; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;}
+.location-badge { font-size: 0.8rem; background: var(--primary-neon); color: black; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; }
+.location-address { color: var(--text-secondary); margin-bottom: 1.5rem; display: flex; gap: 10px; }
+.coming-location { display: flex; align-items: center; justify-content: center; border: 2px dashed #444; background: transparent !important; backdrop-filter: none !important; min-height: 300px; }
+.coming-location-content { text-align: center; color: #666; }
+.coming-location-content i { font-size: 3rem; margin-bottom: 1rem; opacity: 0.5; }
+
+.footer { text-align: center; padding: 2rem 0; color: #555; margin-top: 3rem; border-top: 1px solid #222;}
+
+/* --- 11. MEDIA QUERIES (DESKTOP: 900px+) --- */
+@media (min-width: 900px) {
+    .nav { flex-wrap: nowrap; }
+    
+    /* DISTRIBUCIÓN DEL NAV EN PC: */
+    /* 1. Logo a la Izquierda */
+    .nav__logo-link { flex: 1; justify-content: flex-start; }
+    /* 2. Redes al Centro */
+    .nav__socials { flex: 1; justify-content: center; order: 0; }
+    /* 3. Texto a la Derecha */
+    .nav__list { flex: 1; justify-content: flex-end; margin-top: 0; width: auto; }
+    
+    /* RESTO DE SECCIONES */
+    .hero { flex-direction: row; text-align: left; align-items: center; min-height: 500px; gap: 4rem; }
+    .hero__content { flex: 1; padding: 0; }
+    .hero__image-container { flex: 1; }
+    
+    .features__grid { grid-template-columns: repeat(3, 1fr); }
+    .about__grid { grid-template-columns: 1fr 1fr; gap: 4rem; }
+    .about__images { height: 400px; margin-top: 0; }
+    .featured-wrapper { flex-direction: row; text-align: left; }
+    .featured__info { flex: 1; text-align: left; }
+    .featured__img-box { flex: 1; }
+    .featured__img-box::before { width: 350px; height: 350px; }
+    .products__grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+    .locations__grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* Ajuste para celulares */
+@media (max-width: 768px) {
+    .cinematic-video {
+        height: 250px; /* Un poco más bajo en móviles */
+    }
+    .video-title {
+        font-size: 1.8rem;
+    }
+}
+
+/* --- ANIMACIONES DE SCROLL --- */
+
+/* Estado inicial: Oculto y ligeramente desplazado hacia abajo */
+.reveal {
+    opacity: 0;
+    transform: translateY(50px); /* Se mueve 50px abajo */
+    transition: all 0.8s ease-out; /* Tarda 0.8s en acomodarse */
+}
+
+/* Estado final: Visible y en su posición original */
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
